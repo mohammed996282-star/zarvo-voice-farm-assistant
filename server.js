@@ -3,22 +3,20 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
+import path from "node:path";
 
 dotenv.config();
 
 const app = express();
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json({ limit: "30kb" }));
 
-if (!process.env.GEMINI_API_KEY) {
-  console.error("ERROR: GEMINI_API_KEY is missing from .env");
-  process.exit(1);
-}
-
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY
-});
+// Gemini is optional: the dashboard must start without an API key.
+const ai = process.env.GEMINI_API_KEY
+  ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
+  : null;
 
 const sleep = (ms) =>
   new Promise((resolve) => setTimeout(resolve, ms));
@@ -29,6 +27,12 @@ app.get("/api/health", (req, res) => {
 
 app.post("/api/chat", async (req, res) => {
   try {
+    if (!ai) {
+      return res.status(503).json({
+        error: "AI chat needs a Gemini API key. Add GEMINI_API_KEY to your environment."
+      });
+    }
+
     const { message, farmData = {} } = req.body;
 
     if (
@@ -42,14 +46,10 @@ app.post("/api/chat", async (req, res) => {
     }
 
     const safeFarmData = {
-      crops: Array.isArray(farmData.crops)
-        ? farmData.crops.slice(0, 30) : [],
-      expenses: Array.isArray(farmData.expenses)
-        ? farmData.expenses.slice(0, 50) : [],
-      income: Array.isArray(farmData.income)
-        ? farmData.income.slice(0, 50) : [],
-      reminders: Array.isArray(farmData.reminders)
-        ? farmData.reminders.slice(0, 30) : []
+      crops: Array.isArray(farmData.crops) ? farmData.crops.slice(0, 30) : [],
+      expenses: Array.isArray(farmData.expenses) ? farmData.expenses.slice(0, 50) : [],
+      income: Array.isArray(farmData.income) ? farmData.income.slice(0, 50) : [],
+      reminders: Array.isArray(farmData.reminders) ? farmData.reminders.slice(0, 30) : []
     };
 
     const prompt = `You are Zarvo, a friendly farming companion for Indian farmers.
@@ -72,7 +72,6 @@ ${message}`;
     let response;
     let lastError;
 
-    // Retry temporary Gemini errors up to 3 times.
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
         console.log(`Gemini request: attempt ${attempt}/3`);
@@ -85,10 +84,7 @@ ${message}`;
         break;
       } catch (error) {
         lastError = error;
-
-        const errorText = String(
-          error.message || error
-        );
+        const errorText = String(error.message || error);
 
         const temporary =
           errorText.includes("503") ||
@@ -98,14 +94,9 @@ ${message}`;
           errorText.includes("500") ||
           errorText.includes("502");
 
-        console.error(
-          `Gemini attempt ${attempt} failed:`,
-          errorText
-        );
+        console.error(`Gemini attempt ${attempt} failed:`, errorText);
 
-        if (!temporary || attempt === 3) {
-          throw error;
-        }
+        if (!temporary || attempt === 3) throw error;
 
         await sleep(attempt * 2000);
       }
@@ -119,12 +110,10 @@ ${message}`;
       reply: response.text ||
         "Sorry, I couldn't prepare a reply. Please try again."
     });
-
   } catch (error) {
     console.error("ZARVO AI ERROR:", error.message);
 
     const errorText = String(error.message || "");
-
     const isBusy =
       errorText.includes("503") ||
       errorText.includes("UNAVAILABLE") ||
@@ -139,6 +128,21 @@ ${message}`;
   }
 });
 
-app.listen(3000, () => {
-  console.log("ZARVO AI running on http://localhost:3000");
+// Serve the built React frontend.
+const distPath = path.resolve("dist");
+app.use(express.static(distPath));
+
+// React app fallback for frontend routes.
+app.use((req, res, next) => {
+  if (req.method === "GET" && !req.path.startsWith("/api/")) {
+    return res.sendFile(path.join(distPath, "index.html"));
+  }
+  next();
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`ZARVO running on port ${PORT}`);
+  if (!ai) {
+    console.log("Gemini API key not configured. Dashboard will still run.");
+  }
 });
