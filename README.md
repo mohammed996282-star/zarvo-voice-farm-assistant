@@ -10,6 +10,8 @@ Our mission is to make farming technology simpler, smarter, and more accessible 
 
 **Live Application:** https://zarvo-ix5n.onrender.com
 
+**YouTube Demo:** https://youtu.be/ZUbRxsGI_Qg
+
 ## ✨ Key Features
 
 - 🎙️ **Voice Assistant:** Interact with ZARVO using voice commands.
