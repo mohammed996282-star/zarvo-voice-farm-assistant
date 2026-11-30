@@ -120,6 +120,15 @@ ZARVO aims to reduce the complexity of farm management by bringing voice interac
 
 **India Runs on Voice Hackathon**
 
+## 🔮 Future Improvements
+
+- User authentication and secure login/signup.
+- Individual farmer accounts and personalized farm profiles.
+- Secure cloud-based storage for farm records.
+- Additional AI-powered farming features.
+
+**Current Access:** ZARVO currently provides direct access to its farming assistant without requiring user registration. User authentication and individual farmer accounts are planned for future development.
+
 ## 📄 License
 
 This project is currently developed as a hackathon prototype. A formal open-source license can be added separately.
