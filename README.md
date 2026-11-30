@@ -1,32 +1,125 @@
-# React + TypeScript + Vite
+# 🌱 ZARVO – AI-Powered Voice Assistant for Farmers
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Your Farming Companion. Just Speak, and ZARVO Helps.**
 
-Currently, two official plugins are available:
+ZARVO is an AI-powered, voice-first farming assistant designed to simplify farm management for Indian farmers. It helps farmers manage crops, track income and expenses, maintain farm records, and interact with an AI farming companion through natural conversation.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Our mission is to make farming technology simpler, smarter, and more accessible through voice and artificial intelligence.
 
-## React Compiler
+## 🚀 Live Demo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Live Application:** https://zarvo-ix5n.onrender.com
 
-## Expanding the Oxlint configuration
+## ✨ Key Features
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- 🎙️ **Voice Assistant:** Interact with ZARVO using voice commands.
+- 🌾 **Crop Management:** Add and manage crop records.
+- 📒 **Farm Diary:** Maintain digital records of farming activities.
+- 💰 **Income Tracking:** Record and monitor farm income.
+- 💸 **Expense Tracking:** Keep track of farming expenses.
+- 🤖 **AI Farming Chatbot:** Ask questions and receive friendly AI-powered responses.
+- 🔔 **Reminders:** Keep track of important farming activities.
+- 🌐 **Language Options:** Supports a multilingual interface.
+- 📱 **Mobile-Friendly Design:** Access the application through a mobile or desktop browser.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## 🛠️ Technology Stack
+
+**Frontend**
+- React
+- TypeScript
+- Vite
+- CSS
+
+**Backend**
+- Node.js
+- Express.js
+- Google Gemini API
+
+**Other Tools**
+- Docker
+- Docker Compose
+- Git and GitHub
+
+## 🏗️ Run Locally
+
+### Prerequisites
+- Node.js 22 or later
+- npm
+- Google Gemini API key (for AI chatbot functionality)
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mohammed996282-star/zarvo-voice-farm-assistant.git
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### 2. Enter the project directory
+
+```bash
+cd zarvo-voice-farm-assistant
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+Keep your actual API key private. Never commit your `.env` file to GitHub.
+
+### 5. Start the application
+
+```bash
+npm run dev
+```
+
+Open the local development URL displayed in your terminal.
+
+## 🐳 Run with Docker
+
+ZARVO includes Docker configuration for easy setup.
+
+Make sure Docker Desktop is running.
+
+```bash
+docker compose up --build
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+The dashboard can start without an API key, but AI chatbot functionality requires a valid Gemini API key.
+
+## 🔐 Security
+
+- API keys are stored in environment variables.
+- The `.env` file is excluded from Git.
+- The `.env.example` file provides an environment variable template.
+- AI requests are handled through the backend server.
+
+## 🎯 Our Vision
+
+We believe every farmer deserves access to simple and useful technology.
+
+ZARVO aims to reduce the complexity of farm management by bringing voice interaction and AI assistance into one accessible platform.
+
+**Less typing. More farming. Smarter decisions.**
+
+## 👨‍💻 Built For
+
+**India Runs on Voice Hackathon**
+
+## 📄 License
+
+This project is currently developed as a hackathon prototype. A formal open-source license can be added separately.
